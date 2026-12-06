@@ -1,0 +1,16 @@
+{% macro field(f, type=None, autocomplete=None) %}
+<div class="field {% if f.errors %}has-error{% endif %}">
+  {{ f.label }}
+  <div class="input-wrap">
+    {{ f(class="input", autocomplete=autocomplete, placeholder=" ") }}
+    {% if f.type == "PasswordField" %}<button type="button" class="toggle-pw" aria-label="Show or hide password">Show</button>{% endif %}
+  </div>
+  {% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro flashes() %}
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% for cat, m in msgs %}<div class="flash flash-{{ cat }}" role="alert">{{ m }}</div>{% endfor %}
+{% endwith %}
+{% endmacro %}

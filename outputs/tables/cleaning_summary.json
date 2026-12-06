@@ -1,0 +1,34 @@
+{
+  "rows_in": 181774,
+  "duplicates_removed": 0,
+  "invalid_flagged": {
+    "acc_mag_max": 0,
+    "acc_mag_std": 0,
+    "acc_mag_range": 0,
+    "gyro_mag_std": 0
+  },
+  "invalid_rows_excluded": 0,
+  "missing_by_column": {
+    "acc_mag_max": 0,
+    "acc_mag_std": 0,
+    "acc_mag_range": 0,
+    "gyro_mag_std": 0
+  },
+  "rows_removed_missing": 0,
+  "missing_rule": "Listwise deletion on the analysis variables: a row is removed only if one of the analysis variables is missing, so no value is imputed or replaced by zero.",
+  "rows_out": 181774,
+  "rows_loaded": 209526,
+  "conversion_failures": {
+    "acc_mag_max": 0,
+    "acc_mag_min": 0,
+    "acc_mag_std": 0,
+    "gyro_mag_std": 0
+  },
+  "unit_conversions": [
+    "acc_mag_max x 0.00390625 -> g",
+    "acc_mag_std x 0.00390625 -> g",
+    "acc_mag_range x 0.00390625 -> g",
+    "gyro_mag_std x 0.061035156 -> deg/s"
+  ],
+  "rows_after_filter": 181774
+}

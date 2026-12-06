@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">{{ T.topic_id }} · {{ T.pillar }}</p>
+    <h1>{{ T.title }}</h1>
+  </div>
+  <form method="post" action="{{ url_for('run_analysis') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit" id="run-btn">{{ "Refresh results" if R else "Run analysis" }}</button>
+  </form>
+</section>
+
+{% if not R %}
+<section class="panel center"><h3>No results yet</h3>
+  <p>Press <b>Run analysis</b> to load, filter, clean and analyse the approved dataset.</p></section>
+{% else %}
+{% set S = R.stats %}
+<section class="cards">
+  <div class="card"><span>Topic ID</span><b>{{ R.meta.topic_id }}</b></div>
+  <div class="card"><span>Observations analysed</span><b>{{ "{:,}".format(R.meta.n_analyzed) }}</b></div>
+  <div class="card"><span>Rows loaded</span><b>{{ "{:,}".format(R.meta.rows_loaded) }}</b></div>
+  <div class="card"><span>Pipeline time</span><b>{{ R.meta.runtime_seconds }} s</b></div>
+</section>
+<section class="panel">
+  <p><b>Dataset:</b> <a href="{{ R.meta.dataset_url }}" target="_blank" rel="noopener">{{ R.meta.dataset }}</a><br>
+     <b>Selected subset:</b> <code>{{ R.meta.subset }}</code><br>
+     <b>Generated:</b> {{ R.meta.generated }} · {{ R.meta.runtime_scope }}</p>
+  <p class="note">{{ T.disclosure }}</p>
+</section>
+
+<section class="panel">
+  <h2>Cleaning summary</h2>
+  <table class="tbl">
+    <tr><td>Rows loaded</td><td>{{ R.cleaning.rows_loaded }}</td></tr>
+    {% for s in R.filter_steps %}<tr><td>After filter: <code>{{ s.condition }}</code></td><td>{{ s.rows_after }}</td></tr>{% endfor %}
+    <tr><td>Conversion failures</td><td>{{ R.cleaning.conversion_failures.values()|sum }}</td></tr>
+    <tr><td>Duplicates removed</td><td>{{ R.cleaning.duplicates_removed }}</td></tr>
+    <tr><td>Invalid values flagged &amp; excluded (rows)</td><td>{{ R.cleaning.invalid_rows_excluded }}</td></tr>
+    <tr><td>Rows removed for missing values</td><td>{{ R.cleaning.rows_removed_missing }}</td></tr>
+    <tr><th>Final row count</th><th>{{ R.cleaning.rows_out }}</th></tr>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Descriptive statistics &amp; distribution</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th><th>Skew</th><th>Range</th><th>IQR</th><th>IQR outliers</th></tr>
+    {% for k, s in S.descriptive.items() %}<tr>
+      <td>{{ VARS[k].label }} ({{ VARS[k].unit }})</td><td>{{ s.count }}</td><td>{{ s.mean|num }}</td><td>{{ s.median|num }}</td>
+      <td>{{ s.std|num }}</td><td>{{ s.variance|num }} {{ VARS[k].unit }}²</td><td>{{ s.skewness|num }}</td>
+      <td>{{ s.range|num }}</td><td>{{ s.iqr|num }}</td><td>{{ s.outliers_iqr }} ({{ s.outlier_pct|num }}%)</td></tr>{% endfor %}
+  </table></div>
+  <p class="interp"><b>Finding:</b> {{ S.interpretations.descriptive }}</p>
+  <p class="interp"><b>Distribution:</b> {{ S.interpretations.distribution }}</p>
+  <p class="interp"><b>Outliers:</b> {{ S.interpretations.outliers }}</p>
+</section>
+
+<section class="panel">
+  <h2>Correlation</h2>
+  <table class="tbl"><tr><th>Pair</th><th>Pearson r</th><th>Spearman ρ</th><th>n</th></tr>
+  {% for p, c in S.correlation.items() %}<tr><td>{{ c.labels[0] }} vs {{ c.labels[1] }}</td>
+    <td>{{ c.pearson.r|num(3) }}{% if c.pearson.note %} <small>({{ c.pearson.note }})</small>{% endif %}</td>
+    <td>{{ c.spearman.r|num(3) }}</td><td>{{ c.pearson.n }}</td></tr>{% endfor %}</table>
+  <p class="interp"><b>Finding:</b> {{ S.interpretations.correlation }}</p>
+</section>
+
+<section class="panel">
+  <h2>Group comparison ({{ T.group_column }})</h2>
+  <table class="tbl"><tr><th>Group</th><th>n</th>{% for k in VARS %}<th>{{ VARS[k].label }} mean / median / std ({{ VARS[k].unit }})</th>{% endfor %}</tr>
+  {% for g, info in S.groups.items() %}<tr><td>{{ T.group_labels.get(g, g) }}</td><td>{{ info.n }}</td>
+    {% for k in VARS %}{% set s = info.stats[k] %}<td>{% if s.error %}<small>{{ s.error }}</small>{% else %}{{ s.mean|num }} / {{ s.median|num }} / {{ s.std|num }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</table>
+  <p class="interp"><b>Finding:</b> {{ S.interpretations.groups }}</p>
+</section>
+
+<section class="panel">
+  <h2>Static graphs</h2>
+  <div class="figs">
+  {% for f in R.figures %}
+    <figure>
+      <img src="{{ url_for('outputs', kind='static', filename=f.file) }}" alt="{{ f.title }}" loading="lazy">
+      <figcaption><b>{{ loop.index }}. {{ f.title }}</b> — <i>{{ f.question }}</i><br>
+        {{ S.interpretations[f.interp] }}
+        <a href="{{ url_for('outputs', kind='static', filename=f.file, download=1) }}">Download PNG</a></figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Data animations</h2>
+  {% for a in R.animations %}
+    <div class="anim">
+      <h3>{{ a.title }}</h3>
+      <p><b>Frame variable:</b> {{ a.frame_variable }}</p>
+      <iframe src="{{ url_for('outputs', kind='animations', filename=a.file) }}" title="{{ a.title }}" loading="lazy"></iframe>
+      <p class="interp">{{ a.description }} Use the ▶ / ❚❚ controls under the plot to play or pause.
+        <a href="{{ url_for('outputs', kind='animations', filename=a.file, download=1) }}">Download HTML</a></p>
+    </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

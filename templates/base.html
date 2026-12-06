@@ -1,0 +1,36 @@
+{% from "_macros.html" import flashes %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ T.topic_id }}{% endblock %} · {{ T.pillar }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app">
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="gear-mini"></span>{{ T.topic_id }} <small>{{ T.pillar }}</small></a>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('data_view') }}">Data &amp; Cleaning</a>
+    {% endif %}
+    <a href="{{ url_for('about') }}">Methodology</a>
+    {% if current_user.is_authenticated %}
+      <form method="post" action="{{ url_for('logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost" type="submit">Sign out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="btn" href="{{ url_for('register') }}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {{ flashes() }}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">Computer Programming 1 · Final Project · TUP Manila</footer>
+</body>
+</html>

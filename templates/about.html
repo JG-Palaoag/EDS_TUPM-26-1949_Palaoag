@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Methodology</h1>
+  <h3>Dataset</h3>
+  <p><a href="{{ T.dataset_url }}" target="_blank" rel="noopener">{{ T.dataset_name }}</a> — {{ T.dataset_provider }}. License: {{ T.dataset_license }}.</p>
+  <p class="note">{{ T.disclosure }}</p>
+  <h3>Unique filter (applied in Python, stage 3)</h3>
+  <ul>{% for f in T.filters %}<li><code>{{ f.column }} {{ f.op }} {{ f.value }}</code> — {{ f.note }}</li>{% endfor %}</ul>
+  <h3>Processing steps</h3>
+  <ol>
+    <li><b>Load</b> — read the CSV and verify required columns.</li>
+    <li><b>Standardize</b> — convert numeric fields; conversion failures are counted, never replaced by zero.</li>
+    <li><b>Filter</b> — apply the approved subset after standardization and before cleaning.</li>
+    <li><b>Clean</b> — remove genuine duplicates, flag then exclude physically invalid values, handle missing values ({{ T.missing_rule }}). Outliers are flagged by the IQR rule (k = {{ T.outlier_k }}) and <i>not</i> removed.</li>
+    <li><b>Analyze</b> — NumPy statistics ({{ "sample" if T.ddof == 1 else "population" }}, ddof = {{ T.ddof }}), skewness g1 = m₃/m₂<sup>1.5</sup>, Pearson and Spearman correlation, group comparison.</li>
+    <li><b>Visualize</b> — static PNG graphs and Matplotlib HTML animations from the same cleaned data.</li>
+    <li><b>Present</b> — protected Flask views. <b>Export</b> — cleaned data, tables, figures, animations.</li>
+  </ol>
+  <h3>Application features</h3>
+  <p>Flask, Flask-WTF (validation + CSRF), Flask-SQLAlchemy (SQLite), Flask-Login, hashed passwords, POST logout, protected research outputs. Foundation: Laboratory Activity 10.</p>
+  <h3>Limitations</h3>
+  <ul>
+    <li>Associations are not causation; statistical outliers are not automatically faults.</li>
+    <li>Results describe the filtered sample only. Frame variables are labelled on each animation.</li>
+    <li>Processing time is measured for the pipeline only, on one machine.</li>
+  </ul>
+  <p>The same subset and definitions are used in the accompanying IEEE paper.</p>
+</section>
+{% endblock %}

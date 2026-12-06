@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Topic ID {{ T.topic_id }} · {{ T.pillar }}</p>
+  <h1>{{ T.title }}</h1>
+  <p class="lead">{{ T.problem }}</p>
+  <p>{{ T.purpose }}</p>
+  <div class="actions">
+    {% if current_user.is_authenticated %}
+      <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('login') }}">Sign in</a>
+      <a class="btn btn-ghost" href="{{ url_for('register') }}">Create account</a>
+    {% endif %}
+  </div>
+</section>
+<section class="grid-3">
+  <div class="panel"><h3>Dataset</h3><p>{{ T.dataset_name }}<br><small>{{ T.dataset_provider }}</small></p></div>
+  <div class="panel"><h3>Pipeline</h3><p>Load → Standardize → Filter → Clean → Analyze → Visualize → Present → Export</p></div>
+  <div class="panel"><h3>Outputs</h3><p>Statistics, three static graphs and two playable data animations (login required).</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "topic_id": "BIO-04",
+    "title": "Gait Dynamics and Fall Detection: Window-Level Accelerometer and Gyroscope Features in the SisFall Data",
+    "dataset": "combined_features.csv (windowed motion features), SisFall subset",
+    "dataset_url": "https://www.kaggle.com/datasets/darshantiwari17/fall-detection/data",
+    "n_analyzed": 181774,
+    "subset": "dataset eq SisFall; label in ['NORMAL', 'FALL']",
+    "generated": "2026-12-06T23:58:45",
+    "runtime_seconds": 15.038,
+    "runtime_scope": "Load through export (excludes web rendering); single run on the local machine.",
+    "rows_loaded": 209526,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "ddof": 1
+  },
+  "filter_steps": [
+    {
+      "condition": "dataset eq SisFall",
+      "note": "Only the SisFall source has FALL labels and one consistent unit system",
+      "rows_before": 209526,
+      "rows_after": 181774
+    },
+    {
+      "condition": "label in ['NORMAL', 'FALL']",
+      "note": "The two comparison classes",
+      "rows_before": 181774,
+      "rows_after": 181774
+    }
+  ],
+  "cleaning": {
+    "rows_in": 181774,
+    "duplicates_removed": 0,
+    "invalid_flagged": {
+      "acc_mag_max": 0,
+      "acc_mag_std": 0,
+      "acc_mag_range": 0,
+      "gyro_mag_std": 0
+    },
+    "invalid_rows_excluded": 0,
+    "missing_by_column": {
+      "acc_mag_max": 0,
+      "acc_mag_std": 0,
+      "acc_mag_range": 0,
+      "gyro_mag_std": 0
+    },
+    "rows_removed_missing": 0,
+    "missing_rule": "Listwise deletion on the analysis variables: a row is removed only if one of the analysis variables is missing, so no value is imputed or replaced by zero.",
+    "rows_out": 181774,
+    "rows_loaded": 209526,
+    "conversion_failures": {
+      "acc_mag_max": 0,
+      "acc_mag_min": 0,
+      "acc_mag_std": 0,
+      "gyro_mag_std": 0
+    },
+    "unit_conversions": [
+      "acc_mag_max x 0.00390625 -> g",
+      "acc_mag_std x 0.00390625 -> g",
+      "acc_mag_range x 0.00390625 -> g",
+      "gyro_mag_std x 0.061035156 -> deg/s"
+    ],
+    "rows_after_filter": 181774
+  },
+  "stages": [
+    {
+      "stage": "1 Load",
+      "rows": 209526,
+      "seconds": 0.148
+    },
+    {
+      "stage": "2 Standardize",
+      "rows": 209526,
+      "seconds": 0.174
+    },
+    {
+      "stage": "3 Filter",
+      "rows": 181774,
+      "seconds": 0.269
+    },
+    {
+      "stage": "4 Clean",
+      "rows": 181774,
+      "seconds": 0.747
+    },
+    {
+      "stage": "5 Analyze",
+      "rows": 181774,
+      "seconds": 1.178
+    },
+    {
+      "stage": "6 Visualize",
+      "rows": 181774,
+      "seconds": 11.03
+    },
+    {
+      "stage": "8 Export",
+      "rows": 181774,
+      "seconds": 15.038
+    }
+  ],
+  "stats": {
+    "descriptive": {
+      "acc_mag_max": {
+        "count": 181774,
+        "mean": 1.5830937248690837,
+        "median": 1.0886740474727157,
+        "std": 1.3331772901978336,
+        "variance": 1.7773616870992384,
+        "min": 0.8274798489332685,
+        "max": 26.38253633119078,
+        "range": 25.555056482257513,
+        "q1": 1.0242497373268213,
+        "q3": 1.5518927062396057,
+        "iqr": 0.5276429689127844,
+        "mean_minus_median": 0.49441967739636805,
+        "skewness": 5.7138414845002625,
+        "outliers_iqr": 22831,
+        "outlier_pct": 12.560102104811468,
+        "lower_fence": 0.23278528395764475,
+        "upper_fence": 2.3433571596087823
+      },
+      "acc_mag_std": {
+        "count": 181774,
+        "mean": 0.18330084977403246,
+        "median": 0.02372921656012138,
+        "std": 0.32235389494084243,
+        "variance": 0.10391203358353168,
+        "min": 0.004037269343602402,
+        "max": 3.5902202254999747,
+        "range": 3.5861829561563723,
+        "q1": 0.008780649985123994,
+        "q3": 0.19908625067216085,
+        "iqr": 0.19030560068703686,
+        "mean_minus_median": 0.15957163321391107,
+        "skewness": 2.7226245206180066,
+        "outliers_iqr": 23440,
+        "outlier_pct": 12.89513351744474,
+        "lower_fence": -0.2766777510454313,
+        "upper_fence": 0.48454465170271616
+      },
+      "acc_mag_range": {
+        "count": 181774,
+        "mean": 0.7957630739257452,
+        "median": 0.12944781624727497,
+        "std": 1.5309292694764531,
+        "variance": 2.3437444281397064,
+        "min": 0.01997267594906016,
+        "max": 26.188556502785545,
+        "range": 26.168583826836485,
+        "q1": 0.0528377847842367,
+        "q3": 0.8341196483655408,
+        "iqr": 0.781281863581304,
+        "mean_minus_median": 0.6663152576784702,
+        "skewness": 4.545906681217432,
+        "outliers_iqr": 23223,
+        "outlier_pct": 12.775754508345527,
+        "lower_fence": -1.1190850105877193,
+        "upper_fence": 2.006042443737497
+      },
+      "gyro_mag_std": {
+        "count": 181774,
+        "mean": 11.06800017297149,
+        "median": 1.3593778134511165,
+        "std": 19.509540266479018,
+        "variance": 380.62216140936624,
+        "min": 0.11378907433833581,
+        "max": 161.45999324744554,
+        "range": 161.3462041731072,
+        "q1": 0.2983038225990294,
+        "q3": 12.131232286144991,
+        "iqr": 11.832928463545962,
+        "mean_minus_median": 9.708622359520373,
+        "skewness": 2.508503588519924,
+        "outliers_iqr": 23374,
+        "outlier_pct": 12.858824694400738,
+        "lower_fence": -17.451088872719914,
+        "upper_fence": 29.88062498146393
+      }
+    },
+    "groups": {
+      "NORMAL": {
+        "n": 104240,
+        "stats": {
+          "acc_mag_max": {
+            "count": 104240,
+            "mean": 1.6370948884692555,
+            "median": 1.1350765359984014,
+            "std": 1.042932779768455,
+            "variance": 1.0877087831155567,
+            "min": 0.840760763897421,
+            "max": 13.452147834902437,
+            "range": 12.611387071005016,
+            "q1": 1.0313757617445072,
+            "q3": 1.6973195653643232,
+            "iqr": 0.665943803619816,
+            "mean_minus_median": 0.5020183524708541,
+            "skewness": 2.4132897759085754,
+            "outliers_iqr": 14726,
+            "outlier_pct": 14.127014581734459,
+            "lower_fence": 0.032460056314783214,
+            "upper_fence": 2.6962352707940473
+          },
+          "acc_mag_std": {
+            "count": 104240,
+            "mean": 0.22142913576020667,
+            "median": 0.0534329736663915,
+            "std": 0.3259902424311891,
+            "variance": 0.10626963816034547,
+            "min": 0.004461985109477775,
+            "max": 2.3288316585844475,
+            "range": 2.32436967347497,
+            "q1": 0.010070007028508422,
+            "q3": 0.27101524100708874,
+            "iqr": 0.2609452339785803,
+            "mean_minus_median": 0.16799616209381518,
+            "skewness": 1.7951522997523783,
+            "outliers_iqr": 14690,
+            "outlier_pct": 14.09247889485802,
+            "lower_fence": -0.3813478439393621,
+            "upper_fence": 0.6624330919749593
+          },
+          "acc_mag_range": {
+            "count": 104240,
+            "mean": 0.8967232196162221,
+            "median": 0.24629611722304245,
+            "std": 1.3044964659576803,
+            "variance": 1.7017110296960776,
+            "min": 0.021050448527730414,
+            "max": 13.313875412867844,
+            "range": 13.292824964340113,
+            "q1": 0.062127819315960564,
+            "q3": 1.0991995011575701,
+            "iqr": 1.0370716818416095,
+            "mean_minus_median": 0.6504271023931797,
+            "skewness": 1.9758654653936145,
+            "outliers_iqr": 13456,
+            "outlier_pct": 12.908672294704528,
+            "lower_fence": -1.4934797034464538,
+            "upper_fence": 2.654807023919984
+          },
+          "gyro_mag_std": {
+            "count": 104240,
+            "mean": 13.473874841974816,
+            "median": 3.1863378108439884,
+            "std": 20.04765555900307,
+            "variance": 401.9084934124266,
+            "min": 0.12129734429997362,
+            "max": 130.81227610795878,
+            "range": 130.69097876365882,
+            "q1": 0.42684550152342327,
+            "q3": 16.493025998894083,
+            "iqr": 16.06618049737066,
+            "mean_minus_median": 10.287537031130828,
+            "skewness": 1.7746598559086053,
+            "outliers_iqr": 14849,
+            "outlier_pct": 14.245011511895624,
+            "lower_fence": -23.672425244532565,
+            "upper_fence": 40.592296744950076
+          }
+        }
+      },
+      "FALL": {
+        "n": 77534,
+        "stats": {
+          "acc_mag_max": {
+            "count": 77534,
+            "mean": 1.5104922688151983,
+            "median": 1.0567759992994317,
+            "std": 1.6417657121145686,
+            "variance": 2.6953946534750566,
+            "min": 0.8274798489332685,
+            "max": 26.38253633119078,
+            "range": 25.555056482257513,
+            "q1": 1.01482841356772,
+            "q3": 1.3702407313023182,
+            "iqr": 0.35541231773459825,
+            "mean_minus_median": 0.4537162695157666,
+            "skewness": 6.420456355054045,
+            "outliers_iqr": 7183,
+            "outlier_pct": 9.264322748729588,
+            "lower_fence": 0.48170993696582254,
+            "upper_fence": 1.9033592079042156
+          },
+          "acc_mag_std": {
+            "count": 77534,
+            "mean": 0.13203956400006497,
+            "median": 0.01093249084708537,
+            "std": 0.3100990425825034,
+            "variance": 0.09616141621058527,
+            "min": 0.004037269343602402,
+            "max": 3.5902202254999747,
+            "range": 3.5861829561563723,
+            "q1": 0.008151088847290185,
+            "q3": 0.14053927270769534,
+            "iqr": 0.13238818386040516,
+            "mean_minus_median": 0.12110707315297961,
+            "skewness": 4.31618733706176,
+            "outliers_iqr": 6296,
+            "outlier_pct": 8.120308509815048,
+            "lower_fence": -0.19043118694331754,
+            "upper_fence": 0.33912154849830306
+          },
+          "acc_mag_range": {
+            "count": 77534,
+            "mean": 0.6600279694970386,
+            "median": 0.07413338408641279,
+            "std": 1.7818041946561514,
+            "variance": 3.174826188094256,
+            "min": 0.01997267594906016,
+            "max": 26.188556502785545,
+            "range": 26.168583826836485,
+            "q1": 0.047346807702087185,
+            "q3": 0.6102658846125797,
+            "iqr": 0.5629190769104925,
+            "mean_minus_median": 0.5858945854106258,
+            "skewness": 5.8238561830592666,
+            "outliers_iqr": 6550,
+            "outlier_pct": 8.447906724791704,
+            "lower_fence": -0.7970318076636514,
+            "upper_fence": 1.4546444999783184
+          },
+          "gyro_mag_std": {
+            "count": 77534,
+            "mean": 7.833440167078507,
+            "median": 0.4237184202657824,
+            "std": 18.269213671756575,
+            "variance": 333.7641681842973,
+            "min": 0.11378907433833581,
+            "max": 161.45999324744554,
+            "range": 161.3462041731072,
+            "q1": 0.23964221453743345,
+            "q3": 8.63737548419865,
+            "iqr": 8.397733269661217,
+            "mean_minus_median": 7.409721746812725,
+            "skewness": 3.9033785733063477,
+            "outliers_iqr": 6195,
+            "outlier_pct": 7.990043077875512,
+            "lower_fence": -12.356957689954392,
+            "upper_fence": 21.233975388690475
+          }
+        }
+      }
+    },
+    "correlation": {
+      "acc_mag_max|acc_mag_std": {
+        "pearson": {
+          "r": 0.9246019704404855,
+          "n": 181774,
+          "note": ""
+        },
+        "spearman": {
+          "r": 0.8481625006991151,
+          "n": 181774,
+          "note": ""
+        },
+        "labels": [
+          "Peak acceleration magnitude",
+          "Acceleration magnitude std (within window)"
+        ]
+      },
+      "acc_mag_max|acc_mag_range": {
+        "pearson": {
+          "r": 0.9909754298883542,
+          "n": 181774,
+          "note": ""
+        },
+        "spearman": {
+          "r": 0.8590949893751089,
+          "n": 181774,
+          "note": ""
+        },
+        "labels": [
+          "Peak acceleration magnitude",
+          "Acceleration magnitude range (within window)"
+        ]
+      },
+      "acc_mag_max|gyro_mag_std": {
+        "pearson": {
+          "r": 0.9057882794129842,
+          "n": 181774,
+          "note": ""
+        },
+        "spearman": {
+          "r": 0.8411294424922625,
+          "n": 181774,
+          "note": ""
+        },
+        "labels": [
+          "Peak acceleration magnitude",
+          "Angular-rate magnitude std (within window)"
+        ]
+      },
+      "acc_mag_std|acc_mag_range": {
+        "pearson": {
+          "r": 0.9595760815837167,
+          "n": 181774,
+          "note": ""
+        },
+        "spearman": {
+          "r": 0.9818330928498825,
+          "n": 181774,
+          "note": ""
+        },
+        "labels": [
+          "Acceleration magnitude std (within window)",
+          "Acceleration magnitude range (within window)"
+        ]
+      },
+      "acc_mag_std|gyro_mag_std": {
+        "pearson": {
+          "r": 0.9974622205505567,
+          "n": 181774,
+          "note": ""
+        },
+        "spearman": {
+          "r": 0.9591694416458901,
+          "n": 181774,
+          "note": ""
+        },
+        "labels": [
+          "Acceleration magnitude std (within window)",
+          "Angular-rate magnitude std (within window)"
+        ]
+      },
+      "acc_mag_range|gyro_mag_std": {
+        "pearson": {
+          "r": 0.9452456239292137,
+          "n": 181774,
+          "note": ""
+        },
+        "spearman": {
+          "r": 0.9342157168639318,
+          "n": 181774,
+          "note": ""
+        },
+        "labels": [
+          "Acceleration magnitude range (within window)",
+          "Angular-rate magnitude std (within window)"
+        ]
+      }
+    },
+    "corr_matrix": {
+      "acc_mag_max": {
+        "acc_mag_max": 1.0,
+        "acc_mag_std": 0.9246019704404855,
+        "acc_mag_range": 0.9909754298883542,
+        "gyro_mag_std": 0.9057882794129842
+      },
+      "acc_mag_std": {
+        "acc_mag_max": 0.9246019704404854,
+        "acc_mag_std": 1.0,
+        "acc_mag_range": 0.9595760815837167,
+        "gyro_mag_std": 0.9974622205505567
+      },
+      "acc_mag_range": {
+        "acc_mag_max": 0.9909754298883543,
+        "acc_mag_std": 0.9595760815837168,
+        "acc_mag_range": 1.0,
+        "gyro_mag_std": 0.9452456239292137
+      },
+      "gyro_mag_std": {
+        "acc_mag_max": 0.9057882794129842,
+        "acc_mag_std": 0.9974622205505568,
+        "acc_mag_range": 0.9452456239292136,
+        "gyro_mag_std": 1.0
+      }
+    },
+    "meta": {
+      "ddof": 1,
+      "outlier_k": 1.5
+    },
+    "interpretations": {
+      "descriptive": "Peak acceleration magnitude: mean 1.58 g, median 1.09 g (mean is above the median by 0.49); sample std 1.33 g, variance 1.78 g\u00b2. Acceleration magnitude std (within window): mean 0.18 g, median 0.02 g (mean is above the median by 0.16); sample std 0.32 g, variance 0.10 g\u00b2. Acceleration magnitude range (within window): mean 0.80 g, median 0.13 g (mean is above the median by 0.67); sample std 1.53 g, variance 2.34 g\u00b2. Angular-rate magnitude std (within window): mean 11.07 deg/s, median 1.36 deg/s (mean is above the median by 9.71); sample std 19.51 deg/s, variance 380.62 deg/s\u00b2.",
+      "distribution": "Peak acceleration magnitude: skewness 5.71 (right-skewed), range 25.56 g, IQR 0.53 g. Acceleration magnitude std (within window): skewness 2.72 (right-skewed), range 3.59 g, IQR 0.19 g. Acceleration magnitude range (within window): skewness 4.55 (right-skewed), range 26.17 g, IQR 0.78 g. Angular-rate magnitude std (within window): skewness 2.51 (right-skewed), range 161.35 deg/s, IQR 11.83 deg/s.",
+      "outliers": "Peak acceleration magnitude: 22831 observations (12.56%) fall outside [0.23, 2.34] g (IQR rule, k=1.5). Acceleration magnitude std (within window): 23440 observations (12.90%) fall outside [-0.28, 0.48] g (IQR rule, k=1.5). Acceleration magnitude range (within window): 23223 observations (12.78%) fall outside [-1.12, 2.01] g (IQR rule, k=1.5). Angular-rate magnitude std (within window): 23374 observations (12.86%) fall outside [-17.45, 29.88] deg/s (IQR rule, k=1.5). These are statistical flags only: they may reflect operating events, measurement issues or valid variation and are not treated as faults. No flagged observation was removed.",
+      "correlation": "Peak acceleration magnitude vs Acceleration magnitude std (within window): Pearson r = 0.925 (very strong positive), Spearman rho = 0.848, n = 181774. Peak acceleration magnitude vs Acceleration magnitude range (within window): Pearson r = 0.991 (very strong positive), Spearman rho = 0.859, n = 181774. Peak acceleration magnitude vs Angular-rate magnitude std (within window): Pearson r = 0.906 (very strong positive), Spearman rho = 0.841, n = 181774. Acceleration magnitude std (within window) vs Acceleration magnitude range (within window): Pearson r = 0.960 (very strong positive), Spearman rho = 0.982, n = 181774. Acceleration magnitude std (within window) vs Angular-rate magnitude std (within window): Pearson r = 0.997 (very strong positive), Spearman rho = 0.959, n = 181774. Acceleration magnitude range (within window) vs Angular-rate magnitude std (within window): Pearson r = 0.945 (very strong positive), Spearman rho = 0.934, n = 181774. Pearson measures linear association only; association does not establish causation.",
+      "groups": "Acceleration magnitude std (within window) by group. NORMAL windows: n = 104240, mean 0.22, median 0.05, std 0.33 g. FALL windows: n = 77534, mean 0.13, median 0.01, std 0.31 g. Differences describe this observed sample only; unequal group sizes should be considered."
+    }
+  },
+  "figures": [
+    {
+      "file": "fig1_histogram.png",
+      "title": "Histogram",
+      "question": "How is acceleration magnitude std (within window) distributed and is it symmetric?",
+      "interp": "distribution"
+    },
+    {
+      "file": "fig2_boxplot.png",
+      "title": "Boxplot by group",
+      "question": "Do the comparison groups differ in acceleration magnitude std (within window)?",
+      "interp": "groups"
+    },
+    {
+      "file": "fig3_scatter.png",
+      "title": "Scatter plot",
+      "question": "Is angular-rate magnitude std (within window) associated with acceleration magnitude std (within window)?",
+      "interp": "correlation"
+    },
+    {
+      "file": "fig4_heatmap.png",
+      "title": "Correlation heatmap (additional view)",
+      "question": "Which analysis variables move together?",
+      "interp": "correlation"
+    },
+    {
+      "file": "fig5_category_boxplot.png",
+      "title": "Boxplot by subject_id (additional view)",
+      "question": "How much does acceleration magnitude std (within window) vary between subject_id values?",
+      "interp": "groups"
+    }
+  ],
+  "animations": [
+    {
+      "file": "anim1_cumulative_reveal.html",
+      "title": "Animation 1 - Cumulative window reveal",
+      "frame_variable": "Cumulative number of windows revealed, in cumulative windows (random order, NOT time)",
+      "description": "Each frame adds more windows to the Angular-rate magnitude std (within window)-vs-Acceleration magnitude std (within window) scatter. Axes are fixed so growth of the point cloud is comparable. The file contains no timestamps, so frames show accumulated observations, not elapsed time."
+    },
+    {
+      "file": "anim2_distribution_by_category.html",
+      "title": "Animation 2 - Distribution by subject_id",
+      "frame_variable": "Category label (subject_id); first frame = all retained observations",
+      "description": "Each frame shows the Acceleration magnitude std (within window) distribution for one subject_id, with the comparison groups overlaid as percentages of their own windows (so unequal group sizes stay comparable). Horizontal and vertical scales are identical in every frame and the horizontal axis is truncated at the 99th percentile of the retained data."
+    }
+  ]
+}

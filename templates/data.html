@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Data &amp; Cleaning{% endblock %}
+{% block content %}
+<section class="page-head"><div><p class="eyebrow">{{ T.topic_id }}</p><h1>Dataset &amp; Analysis View</h1></div></section>
+{% if not R %}
+<section class="panel center"><p>No results yet. Go to the <a href="{{ url_for('dashboard') }}">dashboard</a> and run the analysis.</p></section>
+{% else %}
+<section class="panel">
+  <h2>Approved unique filter</h2>
+  <table class="tbl"><tr><th>Condition (applied at stage 3, after standardize, before clean)</th><th>Rows before</th><th>Rows after</th></tr>
+  {% for s in R.filter_steps %}<tr><td><code>{{ s.condition }}</code><br><small>{{ s.note }}</small></td><td>{{ s.rows_before }}</td><td>{{ s.rows_after }}</td></tr>{% endfor %}</table>
+</section>
+<section class="panel">
+  <h2>Cleaning decisions</h2>
+  <ul>
+    {% if R.cleaning.unit_conversions %}<li>Unit conversions (stage 2): {{ R.cleaning.unit_conversions|join("; ") }}</li>{% endif %}
+    <li>Duplicates removed (whole-row): <b>{{ R.cleaning.duplicates_removed }}</b></li>
+    <li>Invalid values flagged: {% for c, n in R.cleaning.invalid_flagged.items() %}{{ c }} = {{ n }}{{ "; " if not loop.last }}{% endfor %} → {{ R.cleaning.invalid_rows_excluded }} row(s) excluded</li>
+    <li>Missing values per analysis column: {% for c, n in R.cleaning.missing_by_column.items() %}{{ c }} = {{ n }}{{ "; " if not loop.last }}{% endfor %}</li>
+    <li>Rule: {{ R.cleaning.missing_rule }}</li>
+    <li>Outliers: flagged with the IQR rule, retained.</li>
+    <li>Final rows: <b>{{ R.cleaning.rows_out }}</b></li>
+  </ul>
+</section>
+<section class="panel">
+  <h2>Pipeline stages</h2>
+  <table class="tbl"><tr><th>Stage</th><th>Rows</th><th>Cumulative time (s)</th></tr>
+  {% for s in R.stages %}<tr><td>{{ s.stage }}</td><td>{{ s.rows }}</td><td>{{ s.seconds }}</td></tr>{% endfor %}</table>
+</section>
+<section class="panel">
+  <h2>Cleaned-data preview (first 25 rows)</h2>
+  {% if err %}<div class="flash flash-danger">{{ err }}</div>{% endif %}
+  <div class="scroll">{{ preview|safe }}</div>
+  <p>
+    <a class="btn btn-ghost" href="{{ url_for('cleaned_csv') }}">Download cleaned CSV</a>
+    <a class="btn btn-ghost" href="{{ url_for('outputs', kind='tables', filename='descriptive_statistics.csv', download=1) }}">Descriptive statistics CSV</a>
+    <a class="btn btn-ghost" href="{{ url_for('outputs', kind='tables', filename='group_comparison.csv', download=1) }}">Group comparison CSV</a>
+  </p>
+</section>
+{% endif %}
+{% endblock %}

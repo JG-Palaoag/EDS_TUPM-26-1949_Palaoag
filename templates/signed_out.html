@@ -1,0 +1,11 @@
+{% extends "auth_base.html" %}
+{% block title %}Signed out{% endblock %}
+{% block card %}
+<div class="check-wrap">
+  <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27 l8 8 l16 -17"/></svg>
+</div>
+<h1>You have been signed out</h1>
+<p class="muted">Your session has ended. Protected pages now require you to sign in again.</p>
+<a class="btn btn-block" href="{{ url_for('login') }}">Sign in again</a>
+<p class="alt"><a href="{{ url_for('home') }}">Back to home</a></p>
+{% endblock %}

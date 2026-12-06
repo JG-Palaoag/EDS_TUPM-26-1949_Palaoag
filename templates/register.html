@@ -1,0 +1,18 @@
+{% extends "auth_base.html" %}
+{% from "_macros.html" import field, flashes %}
+{% block title %}Sign up{% endblock %}
+{% block card %}
+<h1>Create account</h1>
+<p class="muted">Register to view the protected research dashboard.</p>
+{{ flashes() }}
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.email, autocomplete="email") }}
+  {{ field(form.password, autocomplete="new-password") }}
+  <div class="meter" aria-hidden="true"><span></span></div>
+  <p class="hint">At least 8 characters with a letter and a number.</p>
+  {{ field(form.confirm, autocomplete="new-password") }}
+  {{ form.submit(class="btn btn-block") }}
+</form>
+<p class="alt">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}

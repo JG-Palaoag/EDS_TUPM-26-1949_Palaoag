@@ -1,0 +1,21 @@
+{% from "_macros.html" import flashes %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · {{ T.topic_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth">
+  <div class="bg-grid"></div>
+  <svg class="gear gear-a" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" class="teeth"/><circle cx="50" cy="50" r="30" class="ring"/><circle cx="50" cy="50" r="8" class="hub"/></svg>
+  <svg class="gear gear-b" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" class="teeth"/><circle cx="50" cy="50" r="30" class="ring"/><circle cx="50" cy="50" r="8" class="hub"/></svg>
+  <svg class="wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 25 0 50 30 T 100 30 T 150 30 T 200 30 T 250 30 T 300 30 T 350 30 T 400 30"/></svg>
+  <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+  <section class="auth-card">
+    <p class="eyebrow">{{ T.topic_id }} · {{ T.pillar }}</p>
+    {% block card %}{% endblock %}
+  </section>
+  <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+</body>
+</html>

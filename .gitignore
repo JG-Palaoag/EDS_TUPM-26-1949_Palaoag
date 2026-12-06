@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/*
+!instance/.gitkeep
+*.db
+*.sqlite3
+tests/_fake_tree/
+tests/smoke_*.csv
+tests/smoke_*.csv
+combined_features.csv
