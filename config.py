@@ -40,7 +40,7 @@ TOPIC = {
     "dataset_url": "https://www.kaggle.com/datasets/darshantiwari17/fall-detection/data",
     "dataset_provider": "Compiled feature file from SisFall, UCI HAR and UCI Postural data; SisFall by SISTEMIC, Universidad de Antioquia",
     "dataset_license": "CC BY 4.0",
-    "dataset_file": os.environ.get("EDS_DATASET_PATH", "data/raw/combined_features.csv"),
+    "dataset_file": os.environ.get("EDS_DATASET_PATH", "data/raw/combined_features.csv.gz"),
     "disclosure": (
         "Each row is one time WINDOW summarised by mean/std/min/max features, not a raw signal, and the file has no "
         "timestamp or sampling-interval column. Only the SisFall rows are analysed because the other sources use different "

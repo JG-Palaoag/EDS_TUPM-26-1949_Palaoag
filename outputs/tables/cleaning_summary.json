@@ -17,7 +17,7 @@
   "rows_removed_missing": 0,
   "missing_rule": "Listwise deletion on the analysis variables: a row is removed only if one of the analysis variables is missing, so no value is imputed or replaced by zero.",
   "rows_out": 181774,
-  "rows_loaded": 209526,
+  "rows_loaded": 181774,
   "conversion_failures": {
     "acc_mag_max": 0,
     "acc_mag_min": 0,
