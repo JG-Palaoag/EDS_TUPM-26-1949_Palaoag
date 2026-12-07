@@ -81,6 +81,3 @@ For an offline code check without the real dataset: `python tests/make_smoke_dat
 Rename the dataset file and press *Run analysis* → readable "Dataset file not found" message. Other handled cases:
 missing columns, conversion failures, empty filter result, insufficient data, invalid login, duplicate registration,
 expired CSRF/session.
-
-## Known limitations
-Associations are not causation; IQR outliers are statistical flags, not faults; see the dataset limitations above; timing is for the pipeline on one machine.
